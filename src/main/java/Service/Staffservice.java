@@ -2,8 +2,8 @@ package Service;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
-
 
 import Model.Staffmodel;
 
@@ -54,4 +54,29 @@ Connection conn=db.connection();
 		}
 	return result;
 		}
+	
+	String login="select * from staffregister where staff_id=? and staff_password=?";
+	
+	public String loginpage(Staffmodel staffmodel) {
+		String response=null;
+		try {
+			PreparedStatement ps= conn.prepareStatement(login);
+			ps.setString(1, staffmodel.getStaff_id());
+			ps.setString(2, staffmodel.getStaff_password());
+		ResultSet rs=ps.executeQuery();
+
+		if(rs.next())//1 row  
+		{
+			response="login successfull";
+		}else {
+			response="display Invalid Username or Password";
+		}
+		
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			System.out.println(e.getMessage());
+		   response=e.getMessage();
+		}
+		return response;
+	}
 }
